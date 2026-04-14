@@ -4,6 +4,9 @@
 
 > 🚀 **Pick your game. Start your run.**
 
+🔗 Download APK:  
+https://expo.dev/accounts/akshayasomu14/projects/matiks-ui/builds/009f3b82-68be-4544-acc4-082a06ffcbb8
+
 ---
 
 ## 🌟 Overview
@@ -134,6 +137,14 @@ npm run web
 - 🎮 **App Name:** GameNest
 - ✨ **Tagline:** _Pick your game. Start your run._
 - 🎯 Unified design across landing, gameplay & results
+
+---
+## 📱 Live Demo
+
+Experience GameNest on your device:
+
+🔗 Download APK:  
+https://expo.dev/accounts/akshayasomu14/projects/matiks-ui/builds/009f3b82-68be-4544-acc4-082a06ffcbb8
 
 ---
 
