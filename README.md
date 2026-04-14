@@ -1,50 +1,132 @@
-# Welcome to your Expo app 👋
+# 🚀 Matiks UI – Animated Result Screen
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A polished, production-quality **post-game result experience** built using **React Native (Expo)** and **Reanimated 3**.
 
-## Get started
+This project replicates and enhances a modern **game-style achievement flow**, focusing on smooth animations, UI clarity, and user engagement.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## ✨ Features
 
-2. Start the app
+### 🎯 Score Reveal System
 
-   ```bash
-   npx expo start
-   ```
+- Animated score counter (0 → final value)
+- Overshoot + smooth easing for natural feel
+- Circular progress ring with glow effect
 
-In the output, you'll find options to open the app in a
+### 🔥 Combo Streak Badge
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Entry animation: scale (0 → 1.15 → 1)
+- Continuous flame pulse (scale + opacity)
+- Reward-style visual feedback
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### 🏆 Rank Reveal
 
-## Get a fresh project
+- Slides up with fade-in
+- Staggered animation after score completion
+- Clean hierarchy for readability
 
-When you're ready, run:
+### 🟧 Insight Cards (Swipeable)
 
-```bash
-npm run reset-project
+- Horizontal swipe carousel
+- Dynamic scaling (center focus effect)
+- Includes performance + streak insights
+
+### 🎮 Game Recommendations
+
+- Interactive gradient cards
+- Unique visual identity per game
+- Includes preview visuals (grid / puzzle style)
+
+### ✨ Share CTA
+
+- Glow effect with subtle shimmer
+- Press feedback (scale down → bounce)
+- Designed for engagement
+
+### 🎉 Confetti Celebration
+
+- Triggered after score animation completes
+- Lightweight particle burst (non-intrusive)
+
+---
+
+## ⚙️ Tech Stack
+
+- **Expo SDK 54**
+- **React Native 0.81**
+- **React 19**
+- **React Native Reanimated 3**
+- **Expo Linear Gradient**
+- **React Native SVG**
+- **Expo Router**
+
+---
+
+## 🧠 Architecture
+
+```
+app/            → Routing (Expo Router)
+screens/        → Screen composition (Result UI)
+components/     → Reusable UI + animations
+theme/          → Colors and design tokens
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## 🎬 Animation Timeline
 
-To learn more about developing your project with Expo, look at the following resources:
+The UI follows a staged animation flow:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+1. Score begins counting (with glow + ring)
+2. Combo badge pops into view
+3. Rank slides in with delay
+4. Insight cards appear
+5. Share button activates (glow + interaction)
+6. Confetti burst celebrates completion
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
+## 🚀 Getting Started
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Start development server
+
+```bash
+npm run start
+```
+
+### 3. Run on device
+
+```bash
+npm run android
+npm run ios
+npm run web
+```
+
+---
+
+## 📌 Key Highlights
+
+- Fully UI-thread animations (Reanimated 3)
+- No unnecessary re-renders (optimized performance)
+- Clean, modular component structure
+- Mobile-first, production-ready design
+- Inspired by real-world game UX patterns
+
+---
+
+## 🔗 Repository
+
+👉 https://github.com/Akshaya-somu/matiks-ui
+
+---
+
+## 📄 License
+
+This project is built for **learning, experimentation, and portfolio demonstration**.
