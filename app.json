@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "matiks-ui",
-    "slug": "matiks-ui",
+    "name": "GameNest",
+    "slug": "gamenest",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "matiksui",
+    "scheme": "gamenest",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -19,7 +19,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.akshayasomu14.gamenest"
     },
     "web": {
       "output": "static",
@@ -43,6 +44,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "4d8d2694-5300-4a2b-a8e9-e3a4bc518b60"
+      }
+    },
+    "owner": "akshayasomu14"
   }
 }

@@ -1,107 +1,116 @@
-# 🚀 Matiks UI – Animated Result Screen
+# 🎮 GameNest
 
-A polished, production-quality **post-game result experience** built using **React Native (Expo)** and **Reanimated 3**.
+✨ **GameNest** is a mobile-first puzzle arcade built with **Expo + React Native**, crafted to deliver a smooth, engaging, and game-like experience with multiple mini-games and a rich animated results system.
 
-This project replicates and enhances a modern **game-style achievement flow**, focusing on smooth animations, UI clarity, and user engagement.
-
----
-
-## ✨ Features
-
-### 🎯 Score Reveal System
-
-- Animated score counter (0 → final value)
-- Overshoot + smooth easing for natural feel
-- Circular progress ring with glow effect
-
-### 🔥 Combo Streak Badge
-
-- Entry animation: scale (0 → 1.15 → 1)
-- Continuous flame pulse (scale + opacity)
-- Reward-style visual feedback
-
-### 🏆 Rank Reveal
-
-- Slides up with fade-in
-- Staggered animation after score completion
-- Clean hierarchy for readability
-
-### 🟧 Insight Cards (Swipeable)
-
-- Horizontal swipe carousel
-- Dynamic scaling (center focus effect)
-- Includes performance + streak insights
-
-### 🎮 Game Recommendations
-
-- Interactive gradient cards
-- Unique visual identity per game
-- Includes preview visuals (grid / puzzle style)
-
-### ✨ Share CTA
-
-- Glow effect with subtle shimmer
-- Press feedback (scale down → bounce)
-- Designed for engagement
-
-### 🎉 Confetti Celebration
-
-- Triggered after score animation completes
-- Lightweight particle burst (non-intrusive)
+> 🚀 **Pick your game. Start your run.**
 
 ---
 
-## ⚙️ Tech Stack
+## 🌟 Overview
 
-- **Expo SDK 54**
-- **React Native 0.81**
-- **React 19**
-- **React Native Reanimated 3**
-- **Expo Linear Gradient**
-- **React Native SVG**
-- **Expo Router**
+GameNest combines a collection of interactive mini-games into one seamless experience.
+Each session flows naturally into a visually rich **animated results screen**, highlighting performance through motion, feedback, and progression.
+
+---
+
+## 🚀 Features
+
+### 🎯 Core Experience
+
+- 🏠 Branded landing page with game-first navigation
+- 🎮 Dedicated screens for each game
+- ⚡ Smooth transitions and interactions
+
+### 🎮 Gameplay System
+
+- ⏱ Timer-based gameplay
+- 📊 Real-time score tracking
+- ✅ Round completion detection (success / timeout)
+- 🔁 Automatic navigation to results screen
+
+### 🎬 Animated Results Experience
+
+- 🔢 Score reveal with smooth progression
+- 🔥 Combo streak badge with pulse animation
+- 🏆 Rank reveal with staggered entry
+- 🟧 Swipeable insight cards
+- 🎉 Confetti burst on completion
+
+---
+
+## 🧩 Included Games
+
+- 🧠 **Mini Sudoku** → 4×4 editable grid puzzle
+- 🎨 **Tango** → pattern-matching board game
+- ♟ **Queens** → place queens without conflicts
+- 🎯 **Pinpoint** → tap accuracy & reaction challenge
+- 🧗 **Crossclimb** → ladder-style number puzzle
+
+---
+
+## 🔁 Game Flow
+
+```text
+🏠 Landing → 🎮 Select Game → ▶ Play → ✅ Complete → 🎬 Results
+```
+
+1. Open GameNest landing page
+2. Choose a game from the carousel
+3. Play with timer and score progression
+4. Complete round (success or timeout)
+5. Experience animated results
 
 ---
 
 ## 🧠 Architecture
 
-```
-app/            → Routing (Expo Router)
-screens/        → Screen composition (Result UI)
-components/     → Reusable UI + animations
-theme/          → Colors and design tokens
+```txt
+app/
+  index.tsx            # 🏠 Landing page
+  games/[id].tsx       # 🎮 Dynamic game routes
+  results.tsx          # 🎬 Results route
+  _layout.tsx          # ⚙️ Router config
+
+screens/
+  ResultScreen.tsx     # ✨ Animated results UI
+
+components/
+  game/
+    GameHeader.tsx     # 🧩 Header
+    Timer.tsx          # ⏱ Timer
+    GridCell.tsx       # 🔲 Grid cell
+    ScoreDisplay.tsx   # 📊 Score UI
 ```
 
 ---
 
-## 🎬 Animation Timeline
+## ⚙️ Tech Stack
 
-The UI follows a staged animation flow:
-
-1. Score begins counting (with glow + ring)
-2. Combo badge pops into view
-3. Rank slides in with delay
-4. Insight cards appear
-5. Share button activates (glow + interaction)
-6. Confetti burst celebrates completion
+- ⚡ **Expo SDK 54**
+- ⚛️ **React 19**
+- 📱 **React Native 0.81**
+- 🧭 **Expo Router**
+- 🎬 **React Native Reanimated**
+- 🌈 **Expo Linear Gradient**
+- 🔷 **React Native SVG**
 
 ---
 
-## 🚀 Getting Started
+## ▶️ Run Locally
 
-### 1. Install dependencies
+### 📦 Install dependencies
 
 ```bash
 npm install
 ```
 
-### 2. Start development server
+### 🚀 Start development server
 
 ```bash
 npm run start
 ```
 
-### 3. Run on device
+### 📱 Run on device
 
 ```bash
 npm run android
@@ -111,22 +120,31 @@ npm run web
 
 ---
 
-## 📌 Key Highlights
+## 🎨 Design Philosophy
 
-- Fully UI-thread animations (Reanimated 3)
-- No unnecessary re-renders (optimized performance)
-- Clean, modular component structure
-- Mobile-first, production-ready design
-- Inspired by real-world game UX patterns
+- 📱 Mobile-first UI with clean hierarchy
+- 🎬 Animation-driven feedback & progression
+- 🎮 Game-inspired interaction patterns
+- 🎨 Consistent theming across all screens
 
 ---
 
-## 🔗 Repository
+## 📱 Branding
 
-👉 https://github.com/Akshaya-somu/matiks-ui
+- 🎮 **App Name:** GameNest
+- ✨ **Tagline:** _Pick your game. Start your run._
+- 🎯 Unified design across landing, gameplay & results
+
+---
+
+## 💡 Highlights
+
+- 🚀 Built with performance-focused animations (Reanimated)
+- 🧠 Strong UX flow with staged reveal system
+- 🎯 Designed like a real product, not just a demo
 
 ---
 
 ## 📄 License
 
-This project is built for **learning, experimentation, and portfolio demonstration**.
+📌 Built for **learning, experimentation, and portfolio demonstration**.

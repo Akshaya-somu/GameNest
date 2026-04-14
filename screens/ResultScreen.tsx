@@ -1,4 +1,5 @@
 import { LinearGradient } from "expo-linear-gradient";
+import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import {
   Dimensions,
@@ -33,6 +34,14 @@ const CARD_WIDTH = (CONTENT_WIDTH - CARD_GAP) / 2;
 const RESULT_CARD_WIDTH = Math.min(230, CONTENT_WIDTH * 0.74);
 const RESULT_CARD_GAP = 12;
 
+type GameRouteId = "sudoku" | "tango" | "queens" | "pinpoint" | "crossclimb";
+
+type RecentResult = {
+  game: string;
+  score: number;
+  summary: string;
+};
+
 const RESULT_CARDS = [
   {
     id: "1",
@@ -62,7 +71,7 @@ const RESULT_CARDS = [
 
 const GAMES = [
   {
-    id: "1",
+    id: "sudoku",
     name: "Mini Sudoku",
     puzzleId: "#245",
     accent: "#35ff9f",
@@ -70,7 +79,7 @@ const GAMES = [
     preview: "grid",
   },
   {
-    id: "2",
+    id: "tango",
     name: "Tango",
     puzzleId: "#553",
     accent: "#8fb7e8",
@@ -78,7 +87,7 @@ const GAMES = [
     preview: "puzzle",
   },
   {
-    id: "3",
+    id: "queens",
     name: "Queens",
     puzzleId: "#713",
     accent: "#e7c6ff",
@@ -86,7 +95,7 @@ const GAMES = [
     preview: "queens",
   },
   {
-    id: "4",
+    id: "pinpoint",
     name: "Pinpoint",
     puzzleId: "#713",
     accent: "#ffd166",
@@ -94,7 +103,7 @@ const GAMES = [
     preview: "pinpoint",
   },
   {
-    id: "5",
+    id: "crossclimb",
     name: "Crossclimb",
     puzzleId: "#713",
     accent: "#9ad3ff",
@@ -296,10 +305,12 @@ function GameCard({
   item,
   index,
   scrollX,
+  onPressGame,
 }: {
   item: (typeof GAMES)[number];
   index: number;
   scrollX: SharedValue<number>;
+  onPressGame: (id: GameRouteId) => void;
 }) {
   const style = useAnimatedStyle(() => {
     const center = index * (CARD_WIDTH + CARD_GAP);
@@ -335,7 +346,7 @@ function GameCard({
 
   return (
     <Animated.View style={[styles.cardWrap, style]}>
-      <Pressable>
+      <Pressable onPress={() => onPressGame(item.id as GameRouteId)}>
         <LinearGradient
           colors={item.colors as [string, string]}
           style={styles.card}
@@ -366,7 +377,11 @@ function GameCard({
   );
 }
 
-function GameCarousel() {
+function GameCarousel({
+  onPressGame,
+}: {
+  onPressGame: (id: GameRouteId) => void;
+}) {
   const scrollX = useSharedValue(0);
 
   useEffect(() => {
@@ -393,15 +408,25 @@ function GameCarousel() {
         scrollEventThrottle={16}
         keyExtractor={(item) => item.id}
         renderItem={({ item, index }) => (
-          <GameCard item={item} index={index} scrollX={scrollX} />
+          <GameCard
+            item={item}
+            index={index}
+            scrollX={scrollX}
+            onPressGame={onPressGame}
+          />
         )}
       />
     </View>
   );
 }
 
-export default function ResultScreen() {
-  const finalScore = 2840;
+export default function ResultScreen({
+  recentResult,
+}: {
+  recentResult?: RecentResult;
+}) {
+  const router = useRouter();
+  const finalScore = recentResult?.score ?? 2840;
 
   const [scoreStart, setScoreStart] = useState(false);
   const [comboVisible, setComboVisible] = useState(false);
@@ -411,6 +436,12 @@ export default function ResultScreen() {
   const [confettiBurst, setConfettiBurst] = useState(0);
 
   useEffect(() => {
+    setScoreStart(false);
+    setComboVisible(false);
+    setRankVisible(false);
+    setCardsVisible(false);
+    setShareReady(false);
+
     const steps = [
       setTimeout(() => setScoreStart(true), 300),
       setTimeout(() => setComboVisible(true), 1000),
@@ -422,7 +453,7 @@ export default function ResultScreen() {
     return () => {
       steps.forEach((timer) => clearTimeout(timer));
     };
-  }, []);
+  }, [recentResult?.game, recentResult?.score]);
 
   return (
     <ScrollView
@@ -436,6 +467,21 @@ export default function ResultScreen() {
           <Text style={styles.statusText}>2:20</Text>
           <Text style={styles.statusText}>LTE 🔋 80%</Text>
         </View>
+
+        {recentResult ? (
+          <LinearGradient
+            colors={["#12372d", "#0f211d"]}
+            style={styles.recentResultCard}
+          >
+            <Text style={styles.recentResultLabel}>Latest game completed</Text>
+            <Text style={styles.recentResultTitle}>
+              {recentResult.game} · {recentResult.score}
+            </Text>
+            <Text style={styles.recentResultSummary}>
+              {recentResult.summary}
+            </Text>
+          </LinearGradient>
+        ) : null}
 
         <View pointerEvents="none" style={[styles.radial, styles.greenGlow]} />
 
@@ -466,12 +512,14 @@ export default function ResultScreen() {
         <View style={styles.shareSection}>
           <ShareButton
             ready={shareReady}
-            shareMessage={`I scored ${finalScore} and hit a 7 combo streak. Can you beat this run?`}
+            shareMessage={`I scored ${recentResult?.score ?? finalScore} in ${recentResult?.game ?? "today's run"}. Can you beat this?`}
           />
         </View>
 
         {/* GAMES */}
-        <GameCarousel />
+        <GameCarousel
+          onPressGame={(id) => router.push(`/games/${id}` as never)}
+        />
       </View>
     </ScrollView>
   );
@@ -498,6 +546,33 @@ const styles = StyleSheet.create({
     color: "rgba(244,248,246,0.94)",
     fontSize: 22,
     fontWeight: "700",
+  },
+  recentResultCard: {
+    width: "100%",
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: "rgba(120,255,184,0.45)",
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+    marginBottom: 12,
+  },
+  recentResultLabel: {
+    color: "rgba(215,255,231,0.86)",
+    fontSize: 12,
+    fontWeight: "700",
+    textTransform: "uppercase",
+    letterSpacing: 0.5,
+  },
+  recentResultTitle: {
+    color: "#ffffff",
+    fontSize: 18,
+    fontWeight: "900",
+    marginTop: 4,
+  },
+  recentResultSummary: {
+    color: "rgba(230,238,241,0.9)",
+    fontSize: 13,
+    marginTop: 4,
   },
   radial: {
     position: "absolute",
